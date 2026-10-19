@@ -5,8 +5,8 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.nitron.nickname.RealNickname;
-import com.nitron.nickname.cca.PlayerNickComponent;
-import com.nitron.nickname.config.NicknameConfig;
+import com.nitron.nickname.cca.components.PlayerNickComponent;
+import com.nitron.nickname.RealNicknameConfig;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -21,7 +21,7 @@ public class NickCommand {
                 .then(Commands.literal("set")
                         .then(Commands.argument("nick", StringArgumentType.string())
                                 .executes(commandContext -> {
-                                    CommandSourceStack source = (CommandSourceStack) commandContext.getSource();
+                                    CommandSourceStack source = commandContext.getSource();
                                     Player player = source.getPlayer();
                                     PlayerNickComponent component = PlayerNickComponent.get(player);
                                     String nick = StringArgumentType.getString(commandContext, "nick");
@@ -32,7 +32,7 @@ public class NickCommand {
                                         RealNickname.LOGGER.info(player+" cleared their Nickname");
                                     } else {
                                         int length = nick.length();
-                                        if(length > NicknameConfig.maxNick){
+                                        if(length > RealNicknameConfig.maxNick){
                                             player.sendSystemMessage(Component.translatable("commands.nickname.nick.maxNick").withStyle(ChatFormatting.RED));
                                         } else if(nick.equals(" ")) {
                                             player.sendSystemMessage(Component.translatable("commands.nickname.nick.nickEmpty").withStyle(ChatFormatting.RED));
@@ -47,7 +47,7 @@ public class NickCommand {
                                 })))
                 .then(Commands.literal("clear")
                         .executes(commandContext -> {
-                            CommandSourceStack source = (CommandSourceStack) commandContext.getSource();
+                            CommandSourceStack source = commandContext.getSource();
                             Player player = source.getPlayer();
                             PlayerNickComponent component = PlayerNickComponent.get(player);
                             component.setHasNickname(false);
@@ -56,15 +56,15 @@ public class NickCommand {
                             RealNickname.LOGGER.info(player+" cleared their Nickname");
                             return Command.SINGLE_SUCCESS;
                         }))
-                .then(Commands.literal("color").requires((serverCommandSource -> {
-                            return NicknameConfig.showColor;
+                .then(Commands.literal("color").requires((_ -> {
+                            return RealNicknameConfig.showColor;
                         })).then(Commands.argument("color", StringArgumentType.string())
                                 .executes(commandContext -> {
                                     String color = StringArgumentType.getString(commandContext, "color");
                                     CommandSourceStack source = commandContext.getSource();
                                     Player player = source.getPlayer();
                                     PlayerNickComponent component = PlayerNickComponent.get(player);
-                                    if(!NicknameConfig.showColor){
+                                    if(!RealNicknameConfig.showColor){
                                         player.sendSystemMessage(Component.translatable("commands.nickname.nick.noColor")
                                                 .withStyle(ChatFormatting.GRAY));
                                         return Command.SINGLE_SUCCESS;
@@ -95,7 +95,7 @@ public class NickCommand {
                                         .then(Commands.argument("nick", StringArgumentType.string())
                                                 .executes(commandContext -> {
                                                     Player player = EntityArgument.getPlayer(commandContext, "target");
-                                                    CommandSourceStack source = (CommandSourceStack) commandContext.getSource();
+                                                    CommandSourceStack source = commandContext.getSource();
                                                     Player user = source.getPlayer();
                                                     PlayerNickComponent component = PlayerNickComponent.get(player);
                                                     String nick = StringArgumentType.getString(commandContext, "nick");
@@ -106,7 +106,7 @@ public class NickCommand {
                                                         RealNickname.LOGGER.info(user+" cleared "+player+"'s Nickname");
                                                     } else {
                                                         int length = nick.length();
-                                                        if(length > NicknameConfig.maxNick){
+                                                        if(length > RealNicknameConfig.maxNick){
                                                             player.sendSystemMessage(Component.translatable("commands.nickname.nick.maxNick").withStyle(ChatFormatting.RED));
                                                         } else if(nick.equals(" ")) {
                                                             player.sendSystemMessage(Component.translatable("commands.nickname.nick.nickEmpty").withStyle(ChatFormatting.RED));
@@ -122,7 +122,7 @@ public class NickCommand {
                                 .then(Commands.literal("clear")
                                         .executes(commandContext -> {
                                             Player player = EntityArgument.getPlayer(commandContext, "target");
-                                            CommandSourceStack source = (CommandSourceStack) commandContext.getSource();
+                                            CommandSourceStack source = commandContext.getSource();
                                             Player user = source.getPlayer();
                                             PlayerNickComponent component = PlayerNickComponent.get(player);
                                             component.setHasNickname(false);
@@ -131,14 +131,14 @@ public class NickCommand {
                                             RealNickname.LOGGER.info(user+" cleared "+player+"'s Nickname");
                                             return Command.SINGLE_SUCCESS;
                                         }))
-                                .then(Commands.literal("color").requires((serverCommandSource -> {
-                                    return NicknameConfig.showColor;
+                                .then(Commands.literal("color").requires((_ -> {
+                                    return RealNicknameConfig.showColor;
                                 })).then(Commands.argument("color", StringArgumentType.string())
                                         .executes(commandContext -> {
                                             String color = StringArgumentType.getString(commandContext, "color");
                                             Player player = EntityArgument.getPlayer(commandContext, "target");
                                             PlayerNickComponent component = PlayerNickComponent.get(player);
-                                            if(!NicknameConfig.showColor){
+                                            if(!RealNicknameConfig.showColor){
                                                 player.sendSystemMessage(Component.translatable("commands.nickname.nick.noColor")
                                                         .withStyle(ChatFormatting.GRAY));
                                                 return Command.SINGLE_SUCCESS;

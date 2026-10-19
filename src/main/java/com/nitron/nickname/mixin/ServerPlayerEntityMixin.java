@@ -2,8 +2,8 @@ package com.nitron.nickname.mixin;
 
 import com.mojang.authlib.GameProfile;
 import com.nitron.nickname.RealNickname;
-import com.nitron.nickname.cca.PlayerNickComponent;
-import com.nitron.nickname.config.NicknameConfig;
+import com.nitron.nickname.cca.components.PlayerNickComponent;
+import com.nitron.nickname.RealNicknameConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
@@ -43,7 +43,7 @@ public abstract class ServerPlayerEntityMixin extends Player {
         ServerPlayer player = (ServerPlayer) (Object) this;
         PlayerNickComponent component = PlayerNickComponent.get(player);
         if(component.isHasNickname()){
-            if (component.isHasColor() && NicknameConfig.showColor) {
+            if (component.isHasColor() && RealNicknameConfig.showColor) {
                 cir.setReturnValue(Component.literal(component.getNickname()).setStyle(Style.EMPTY.withColor(RealNickname.convertToHex(component.getColor()))));
             } else {
                 cir.setReturnValue(Component.literal(component.getNickname()));

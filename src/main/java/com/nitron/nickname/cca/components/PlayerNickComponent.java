@@ -1,15 +1,21 @@
-package com.nitron.nickname.cca;
+package com.nitron.nickname.cca.components;
 
+import com.nitron.nickname.RealNickname;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.NotNull;
+import org.ladysnake.cca.api.v3.component.ComponentKey;
+import org.ladysnake.cca.api.v3.component.ComponentRegistry;
 import org.ladysnake.cca.api.v3.component.sync.AutoSyncedComponent;
 import org.ladysnake.cca.api.v3.component.tick.CommonTickingComponent;
 
+@SuppressWarnings("UnstableApiUsage")
 public class PlayerNickComponent implements AutoSyncedComponent, CommonTickingComponent {
-    private final Player player;
+    public static final ComponentKey<PlayerNickComponent> KEY = ComponentRegistry.getOrCreate(Identifier.fromNamespaceAndPath(RealNickname.MOD_ID, "nickname"), PlayerNickComponent.class);
 
+    private final Player player;
     private boolean hasNickname = false;
     private String nickname = "";
     private boolean hasColor = false;
@@ -18,8 +24,13 @@ public class PlayerNickComponent implements AutoSyncedComponent, CommonTickingCo
     public PlayerNickComponent(Player player) {
         this.player = player;
     }
-    private void sync(){NicknameComponents.NICKNAME.sync(this.player);}
-    public static PlayerNickComponent get(@NotNull Player player) {return (PlayerNickComponent) NicknameComponents.NICKNAME.get(player);}
+
+    private void sync(){
+        KEY.sync(this.player);
+    }
+    public static PlayerNickComponent get(@NotNull Player player) {
+        return KEY.get(player);
+    }
 
     @Override
     public void tick() {}

@@ -1,7 +1,6 @@
 package com.nitron.nickname;
 
 import com.nitron.nickname.commands.NickCommand;
-import com.nitron.nickname.config.NicknameConfig;
 import eu.midnightdust.lib.config.MidnightConfig;
 import net.fabricmc.api.ModInitializer;
 
@@ -17,8 +16,8 @@ public class RealNickname implements ModInitializer {
 
 	private static final Pattern HEX_PATTERN = Pattern.compile("^#?[a-fA-F0-9]{6}$");
 
-	public static boolean isValidHex(String str) {
-		return str != null && HEX_PATTERN.matcher(str).matches();
+	public static boolean isValidHex(String string) {
+		return string != null && HEX_PATTERN.matcher(string).matches();
 	}
 
 	public static int convertToHex(String hexString) {
@@ -28,9 +27,9 @@ public class RealNickname implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) -> {
+		CommandRegistrationCallback.EVENT.register((dispatcher, _, _) -> {
 			NickCommand.register(dispatcher);
 		});
-		MidnightConfig.init(MOD_ID, NicknameConfig.class);
+		MidnightConfig.init(MOD_ID, RealNicknameConfig.class);
 	}
 }
