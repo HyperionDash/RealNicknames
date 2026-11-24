@@ -1,9 +1,9 @@
 package com.nitron.nickname;
 
 import com.nitron.nickname.commands.NickCommand;
+import com.nitron.nickname.config.RealNicknameConfig;
 import eu.midnightdust.lib.config.MidnightConfig;
 import net.fabricmc.api.ModInitializer;
-
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -27,9 +27,7 @@ public class RealNickname implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		CommandRegistrationCallback.EVENT.register((dispatcher, _, _) -> {
-			NickCommand.register(dispatcher);
-		});
+		CommandRegistrationCallback.EVENT.register((dispatcher, _, _) -> NickCommand.register(dispatcher));
 		MidnightConfig.init(MOD_ID, RealNicknameConfig.class);
 	}
 }

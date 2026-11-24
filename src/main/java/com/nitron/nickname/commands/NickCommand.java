@@ -6,7 +6,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.nitron.nickname.RealNickname;
 import com.nitron.nickname.cca.components.PlayerNickComponent;
-import com.nitron.nickname.RealNicknameConfig;
+import com.nitron.nickname.config.RealNicknameConfig;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;

@@ -11,7 +11,6 @@ import org.ladysnake.cca.api.v3.component.ComponentRegistry;
 import org.ladysnake.cca.api.v3.component.sync.AutoSyncedComponent;
 import org.ladysnake.cca.api.v3.component.tick.CommonTickingComponent;
 
-@SuppressWarnings("UnstableApiUsage")
 public class PlayerNickComponent implements AutoSyncedComponent, CommonTickingComponent {
     public static final ComponentKey<PlayerNickComponent> KEY = ComponentRegistry.getOrCreate(Identifier.fromNamespaceAndPath(RealNickname.MOD_ID, "nickname"), PlayerNickComponent.class);
 

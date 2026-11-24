@@ -3,7 +3,7 @@ package com.nitron.nickname.mixin;
 import com.mojang.authlib.GameProfile;
 import com.nitron.nickname.RealNickname;
 import com.nitron.nickname.cca.components.PlayerNickComponent;
-import com.nitron.nickname.RealNicknameConfig;
+import com.nitron.nickname.config.RealNicknameConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
