@@ -1,0 +1,75 @@
+package com.nitron.nickname.cca.entity;
+
+import com.nitron.nickname.RealNickname;
+import dev.onyxstudios.cca.api.v3.component.ComponentKey;
+import dev.onyxstudios.cca.api.v3.component.ComponentRegistry;
+import dev.onyxstudios.cca.api.v3.component.sync.AutoSyncedComponent;
+import dev.onyxstudios.cca.api.v3.component.tick.CommonTickingComponent;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Player;
+
+public class PlayerNickComponent implements AutoSyncedComponent, CommonTickingComponent {
+    public static final ComponentKey<PlayerNickComponent> KEY = ComponentRegistry.getOrCreate(new ResourceLocation(RealNickname.MOD_ID, "nickname"), PlayerNickComponent.class);
+    private final Player player;
+    private boolean hasNickname = false;
+    private String nickname = "";
+    private boolean hasColor = false;
+    private String color = "";
+
+    public PlayerNickComponent(Player player) {
+        this.player = player;
+    }
+
+    @Override
+    public void tick() {}
+    private void sync() {
+        KEY.sync(this.player);
+    }
+
+    @Override
+    public void readFromNbt(CompoundTag tag) {
+        this.hasNickname = tag.getBoolean("hasNickname");
+        this.hasColor = tag.getBoolean("hasColor");
+        this.nickname = tag.getString("nickname");
+        this.color = tag.getString("color");
+    }
+
+    @Override
+    public void writeToNbt(CompoundTag tag) {
+        tag.putBoolean("hasNickname", this.hasNickname);
+        tag.putBoolean("hasColor", this.hasColor);
+        tag.putString("nickname", this.nickname);
+        tag.putString("color", this.color);
+    }
+
+    public boolean isHasNickname() {
+        return hasNickname;
+    }
+    public void setHasNickname(boolean hasNickname) {
+        this.hasNickname = hasNickname;
+        this.sync();
+    }
+    public String getNickname() {
+        return nickname;
+    }
+    public void setNickname(String nickname) {
+        this.nickname = nickname;
+        this.sync();
+    }
+
+    public boolean isHasColor() {
+        return hasColor;
+    }
+    public void setHasColor(boolean hasColor) {
+        this.hasColor = hasColor;
+        this.sync();
+    }
+    public String getColor() {
+        return color;
+    }
+    public void setColor(String color) {
+        this.color = color;
+        this.sync();
+    }
+}
