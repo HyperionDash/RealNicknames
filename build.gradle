@@ -9,7 +9,7 @@ repositories {
 		url = 'https://maven.ladysnake.org/releases'
 	}
 	maven {
-		name "MidnightLib"
+		name = "MidnightLib"
 		url = "https://maven.midnightdust.eu/releases"
 	}
 	maven {
