@@ -24,7 +24,7 @@ public class PlayerNickComponent implements AutoSyncedComponent, CommonTickingCo
         this.player = player;
     }
 
-    private void sync(){
+    private void sync() {
         KEY.sync(this.player);
     }
     public static PlayerNickComponent get(@NotNull Player player) {
