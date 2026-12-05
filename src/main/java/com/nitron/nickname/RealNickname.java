@@ -19,7 +19,7 @@ public class RealNickname implements ModInitializer {
 			NickCommand.register(dispatcher);
 			NickOtherCommand.register(dispatcher);
 		});
-		MidnightConfig.init(MOD_ID, RealNicknameConfig.class);
+		MidnightConfig.register(MOD_ID, RealNicknameConfig.class);
 	}
 
 	public static boolean isValidHex(String string) {
