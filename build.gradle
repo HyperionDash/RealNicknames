@@ -3,16 +3,14 @@ plugins {
 	id 'maven-publish'
 }
 
-version = project.mod_version
-group = project.maven_group
-
 repositories {
 	maven {
 		name = "Ladysnake Mods"
 		url = 'https://maven.ladysnake.org/releases'
 	}
 	maven {
-		url = "https://api.modrinth.com/maven"
+		name = "MidnightLib"
+		url = "https://maven.midnightdust.eu/releases"
 	}
 	maven {
 		name = "Terraformers"
@@ -28,12 +26,13 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-	//Cardinal Components API
+	//cca
 	implementation "org.ladysnake.cardinal-components-api:cardinal-components-base:${project.cca_version}"
 	implementation "org.ladysnake.cardinal-components-api:cardinal-components-entity:${project.cca_version}"
 
-	implementation include ("maven.modrinth:midnightlib:${project.midnightlib_version}")
-	implementation("com.terraformersmc:modmenu:${project.modmenu_version}")
+	//config
+	implementation "eu.midnightdust:midnightlib:${project.midnightlib_version}"
+	implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
 }
 
 processResources {
